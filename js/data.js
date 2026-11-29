@@ -12,7 +12,7 @@ const PROFILE = {
   intro:
     'Mahasiswa Ilmu Komunikasi Universitas Siber Asia yang memiliki ketertarikan dalam dunia editing dan content creation, dengan fokus mengolah ide menjadi visual yang kreatif, menarik, dan komunikatif.', 
   // Foto: taruh file di folder "assets", lalu tulis path-nya. Kosongkan '' jika belum ada.
-  photo: 'assets/foto 1.jpeg',
+  photo: 'assets/foto1.jpeg',
   location: 'Tegal, Indonesia',
   email: 'sarahagusamalia@gmail.com',
   whatsapp: '62881024995138', // format internasional tanpa + dan tanpa spasi
@@ -52,7 +52,7 @@ const WORKS = [
     title: 'Project Editing 1',
     category: 'Iklan',
     year: '2026',
-    image: 'assets/foto 2.png',
+    image: 'assets/foto2.png',
     summary: 'Video Iklan.',
     detail:
       'Mempromosikan produk digital melalui meta ads',
@@ -63,7 +63,7 @@ const WORKS = [
     title: 'Project Editing 2',
     category: 'Iklan',
     year: '2026',
-    image: 'assets/foto 3.jpeg',
+    image: 'assets/foto3.jpeg',
     summary: 'Edukasi',
     detail: 'Dibuat untuk mengedukasi khalayak umum terkait peringatan keamanan data pribadi.',
     role: 'Talking Head',
@@ -73,7 +73,7 @@ const WORKS = [
     title: 'Project Editing 3',
     category: 'Media Sosial',
     year: '2025',
-    image: 'assets/foto 4.jpeg',
+    image: 'assets/foto4.jpeg',
     summary: 'Iklan',
     detail: 'Membuat video promosi UMKM menggunakan bantuan AI',
     role: 'Social Media Promotion',
@@ -83,7 +83,7 @@ const WORKS = [
     title: 'Project Editing 4',
     category: 'Influencer',
     year: '2026',
-    image: 'assets/foto 9.jpeg',
+    image: 'assets/foto9.jpeg',
     summary: 'Iklan',
     detail: 'Video pendek mencari editor video',
     role: 'Promotion',
@@ -93,7 +93,7 @@ const WORKS = [
     title: 'Project Editing 5',
     category: 'Influencer',
     year: '2026',
-    image: 'assets/foto 5.jpeg',
+    image: 'assets/foto5.jpeg',
     summary: 'Produk promotion brand',
     detail: 'Mempromosikan produk secara real time saya berperan sebagai editor',
     role: 'Collaboration Brand With Influencer',
@@ -103,28 +103,23 @@ const WORKS = [
     title: 'Content Creator',
     category: 'Edukasi',
     year: '2026',
-    image: 'assets/foto 7.jpeg',
+    image: 'assets/foto7.jpeg',
     summary: 'Edukasi Pendidikan',
     detail: 'Seri video singkat tentang menjawab pertanyaan wali murid terkait sekolah.',
     role: 'Content Creator',
     link: 'https://www.instagram.com/reel/DbCUKCkTjmt/?knvt=MWNkN2ZmNHhoMW9tYw==',
 },
   {
-
     title: 'Content Creator',
     category: 'Edukasi Komunikasi',
     year: '2026',
-    image: 'assets/foto 8.jpeg',
+    image: 'assets/foto8.jpeg',
     summary: 'Edukasi Pendidikan',
     detail: 'Seri video singkat tentang menjawab pertanyaan wali murid terkait sekolah.',
     role: 'Content Creator',
     link: 'https://www.instagram.com/reel/DamW4mnRVYn/?hvrq=bnRwYXg3ZTN6anBo,'
-    
-    
-    
   },
 ]
-
 // Riwayat: type = 'Organisasi' | 'Pengalaman' | 'Pendidikan'
 const JOURNEY = [
   { type: 'Pendidikan', period: 'Tahun — Sekarang', title: 'S1 Ilmu Komunikasi', place: 'Universitas Siber Asia', desc: 'Mempelajari komunikasi massa, public relations, jurnalistik, dan komunikasi digital.' },
