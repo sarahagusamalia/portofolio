@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Ilmu Komunikasi</title>
+    <meta name="description" content="Portfolio mahasiswa Ilmu Komunikasi Universitas Siber Asia" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: '#F6F1E9',
+              paper: '#FFFCF7',
+              ink: '#1E1A16',
+              clay: { DEFAULT: '#C4532D', dark: '#9E3F1F', light: '#F3D9CC' },
+              sage: { DEFAULT: '#6F8466', light: '#DDE5D6' },
+              sand: '#E7DCCB',
+            },
+            fontFamily: {
+              serif: ['Fraunces', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+
+    <style>
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+      .reveal.show { opacity: 1; transform: none; }
+      .caret::after { content: '|'; margin-left: 2px; animation: blink 1s steps(1) infinite; color: #C4532D; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+      .floaty { animation: floaty 5s ease-in-out infinite; }
+      .arch { border-radius: 999px 999px 24px 24px; }
+      .nav-link.active { color: #C4532D; }
+      .nav-link.active::after { transform: scaleX(1); }
+      .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #C4532D; transform: scaleX(0); transition: transform .3s; }
+      .paper-texture { background-image: radial-gradient(rgba(30,26,22,.06) 1px, transparent 1px); background-size: 18px 18px; }
+      body.modal-open { overflow: hidden; }
+    </style>
+  </head>
+
+  <body class="overflow-x-hidden bg-cream font-sans text-ink antialiased selection:bg-clay selection:text-white">
+    <!-- ================= NAVBAR ================= -->
+    <header id="navbar" class="fixed inset-x-0 top-0 z-40 transition-all duration-300">
+      <nav class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#home" class="font-serif text-2xl font-semibold tracking-tight">
+          <span data-short-name></span><span class="text-clay">.</span>
+        </a>
+        <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+          <li><a href="#tentang" class="nav-link relative transition hover:text-clay">Tentang</a></li>
+          <li><a href="#keahlian" class="nav-link relative transition hover:text-clay">Keahlian</a></li>
+          <li><a href="#karya" class="nav-link relative transition hover:text-clay">Karya</a></li>
+          <li><a href="#perjalanan" class="nav-link relative transition hover:text-clay">Perjalanan</a></li>
+          <li><a href="#sertifikat" class="nav-link relative transition hover:text-clay">Sertifikat</a></li>
+        </ul>
+        <a href="#kontak" class="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-clay lg:inline-block">Hubungi Saya</a>
+        <button id="menuBtn" aria-label="Buka menu" class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 lg:hidden">
+          <svg id="menuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+        </button>
+      </nav>
+      <!-- menu mobile -->
+      <div id="mobileMenu" class="hidden border-t border-ink/10 bg-paper px-4 pb-6 pt-2 shadow-lg lg:hidden">
+        <a href="#tentang" class="block border-b border-ink/10 py-3 font-serif text-xl">Tentang</a>
+        <a href="#keahlian" class="block border-b border-ink/10 py-3 font-serif text-xl">Keahlian</a>
+        <a href="#karya" class="block border-b border-ink/10 py-3 font-serif text-xl">Karya</a>
+        <a href="#perjalanan" class="block border-b border-ink/10 py-3 font-serif text-xl">Perjalanan</a>
+        <a href="#sertifikat" class="block border-b border-ink/10 py-3 font-serif text-xl">Sertifikat</a>
+        <a href="#kontak" class="mt-4 block rounded-full bg-clay py-3 text-center font-semibold text-white">Hubungi Saya</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section id="home" class="relative overflow-hidden pt-28 pb-20 sm:pt-36">
+        <div class="paper-texture pointer-events-none absolute inset-0"></div>
+        <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="reveal mb-5 inline-flex items-center gap-2 rounded-full bg-sage-light px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-sage">
+              Ilmu Komunikasi · Universitas Siber Asia
+            </p>
+            <h1 class="reveal break-words font-serif text-4xl font-semibold leading-[1.05] tracking-tight min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
+              Halo, saya <span class="italic text-clay" data-name></span>
+            </h1>
+            <p class="reveal mt-5 font-serif text-2xl text-ink/70 sm:text-3xl">
+              <span id="typed" class="caret"></span>
+            </p>
+            <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-ink/70" data-intro></p>
+            <div class="reveal mt-9 flex flex-wrap gap-3">
+              <a href="#karya" class="group inline-flex items-center gap-2 rounded-full bg-clay px-7 py-3.5 font-semibold text-white shadow-lg shadow-clay/25 transition hover:bg-clay-dark">
+                Lihat Karya <span class="transition group-hover:translate-x-1">→</span>
+              </a>
+              <a id="cvBtn" href="#" target="_blank" rel="noreferrer" class="hidden rounded-full border-2 border-ink px-7 py-3.5 font-semibold transition hover:bg-ink hover:text-cream">Unduh CV</a>
+              <a href="#kontak" class="rounded-full border-2 border-ink/15 px-7 py-3.5 font-semibold transition hover:border-ink">Ajak Kolaborasi</a>
+            </div>
+          </div>
+
+          <div class="reveal relative mx-auto w-full max-w-sm lg:col-span-5">
+            <div class="absolute -left-6 -top-6 h-full w-full arch border-2 border-clay/40"></div>
+            <div id="photoBox" class="arch relative aspect-[4/5] overflow-hidden bg-sand">
+              <div id="photoFallback" class="flex h-full items-center justify-center font-serif text-9xl italic text-clay/40"></div>
+            </div>
+            <div class="floaty absolute -right-3 top-10 rounded-2xl bg-paper px-4 py-3 shadow-xl sm:-right-8">
+              <p class="text-xs text-ink/50">Fokus</p>
+              <p class="font-semibold">Public Relations ✦</p>
+            </div>
+            <div class="floaty absolute -left-3 bottom-12 rounded-2xl bg-ink px-4 py-3 text-cream shadow-xl [animation-delay:1.5s] sm:-left-10">
+              <p class="text-xs text-cream/60">Lokasi</p>
+              <p class="font-semibold" data-location></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TENTANG ================= -->
+      <section id="tentang" class="scroll-mt-20 bg-paper py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid gap-14 lg:grid-cols-12">
+            <div class="reveal lg:col-span-5">
+              <p class="text-sm font-semibold uppercase tracking-widest text-clay">Tentang Saya</p>
+              <h2 class="mt-4 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+                “Komunikasi adalah jembatan antara <em class="text-clay">ide</em> dan <em class="text-sage">manusia</em>.”
+              </h2>
+            </div>
+            <div class="lg:col-span-7">
+              <div id="aboutText" class="space-y-5 text-lg leading-relaxed text-ink/75"></div>
+              <div id="stats" class="reveal mt-12 grid grid-cols-3 gap-4"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KEAHLIAN ================= -->
+      <section id="keahlian" class="scroll-mt-20 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal mb-14 max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-widest text-clay">Keahlian</p>
+            <h2 class="mt-4 font-serif text-4xl font-semibold sm:text-5xl">Apa yang bisa saya bantu</h2>
+          </div>
+          <div id="skillsGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+          <div class="reveal mt-14 rounded-3xl bg-ink p-8 text-cream sm:p-10">
+            <p class="mb-5 text-sm font-semibold uppercase tracking-widest text-cream/50">Tools yang saya gunakan</p>
+            <div id="toolsList" class="flex flex-wrap gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KARYA ================= -->
+      <section id="karya" class="scroll-mt-20 bg-paper py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-widest text-clay">Karya</p>
+              <h2 class="mt-4 font-serif text-4xl font-semibold sm:text-5xl">Portofolio pilihan</h2>
+            </div>
+            <div id="filters" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="worksGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- ================= PERJALANAN ================= -->
+      <section id="perjalanan" class="scroll-mt-20 py-24 sm:py-32">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
+          <div class="reveal mb-10 text-center">
+            <p class="text-sm font-semibold uppercase tracking-widest text-clay">Perjalanan</p>
+            <h2 class="mt-4 font-serif text-4xl font-semibold sm:text-5xl">Organisasi & pengalaman</h2>
+          </div>
+          <div id="journeyTabs" class="reveal mb-12 flex justify-center gap-2"></div>
+          <ol id="journeyList" class="relative border-l-2 border-sand pl-8"></ol>
+        </div>
+      </section>
+
+      <!-- ================= SERTIFIKAT ================= -->
+      <section id="sertifikat" class="scroll-mt-20 bg-sand/50 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal mb-12">
+            <p class="text-sm font-semibold uppercase tracking-widest text-clay">Sertifikat</p>
+            <h2 class="mt-4 font-serif text-4xl font-semibold sm:text-5xl">Pelatihan & sertifikasi</h2>
+          </div>
+          <div id="certList" class="divide-y divide-ink/10 border-y border-ink/10"></div>
+        </div>
+      </section>
+
+      <!-- ================= KONTAK ================= -->
+      <section id="kontak" class="scroll-mt-20 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="reveal overflow-hidden rounded-[2rem] bg-clay text-white">
+            <div class="grid gap-12 p-8 sm:p-14 lg:grid-cols-2">
+              <div>
+                <h2 class="font-serif text-4xl font-semibold leading-tight sm:text-5xl">Mari berkolaborasi & bercerita bersama.</h2>
+                <p class="mt-5 text-white/80">Terbuka untuk magang, proyek konten, kepanitiaan, maupun sekadar diskusi seputar komunikasi.</p>
+                <div class="mt-8 space-y-3">
+                  <a id="emailLink" href="#" class="flex items-center gap-3 font-semibold hover:underline">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">✉</span><span data-email></span>
+                  </a>
+                  <a id="waLink" href="#" target="_blank" rel="noreferrer" class="flex items-center gap-3 font-semibold hover:underline">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">☏</span>WhatsApp
+                  </a>
+                </div>
+                <div id="socials" class="mt-8 flex flex-wrap gap-2"></div>
+              </div>
+              <form id="contactForm" class="space-y-4 rounded-3xl bg-paper p-6 text-ink sm:p-8">
+                <div>
+                  <label for="fName" class="mb-1 block text-sm font-semibold">Nama</label>
+                  <input id="fName" required class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 outline-none transition focus:border-clay focus:ring-2 focus:ring-clay/20" placeholder="Nama kamu" />
+                </div>
+                <div>
+                  <label for="fTopic" class="mb-1 block text-sm font-semibold">Keperluan</label>
+                  <select id="fTopic" class="w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 outline-none transition focus:border-clay focus:ring-2 focus:ring-clay/20">
+                    <option>Tawaran magang / kerja</option>
+                    <option>Kelas Editing</option>
+                    <option>Order Jasa Editing</option>
+                    <option>Kerjasama</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="fMsg" class="mb-1 block text-sm font-semibold">Pesan</label>
+                  <textarea id="fMsg" required rows="4" class="w-full resize-none rounded-xl border border-ink/15 bg-cream px-4 py-3 outline-none transition focus:border-clay focus:ring-2 focus:ring-clay/20" placeholder="Ceritakan kebutuhanmu..."></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                  <button type="submit" data-via="wa" class="rounded-xl bg-ink py-3.5 font-semibold text-cream transition hover:bg-sage">Kirim via WhatsApp</button>
+                  <button type="submit" data-via="email" class="rounded-xl border-2 border-ink py-3.5 font-semibold transition hover:bg-ink hover:text-cream">Kirim via Email</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-ink/10">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-ink/60 sm:flex-row sm:px-6">
+        <p>© <span id="year"></span> <span data-name></span> · Ilmu Komunikasi, Universitas Siber Asia</p>
+        <p>Dibuat dengan HTML, Tailwind CSS & JavaScript</p>
+      </div>
+    </footer>
+
+    <!-- tombol kembali ke atas -->
+    <a id="toTop" href="#home" aria-label="Kembali ke atas" class="pointer-events-none fixed bottom-6 right-6 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-cream opacity-0 shadow-lg transition hover:bg-clay">↑</a>
+
+    <!-- ================= MODAL DETAIL KARYA ================= -->
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-sm">
+      <div class="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-paper">
+        <button id="modalClose" aria-label="Tutup" class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-paper/90 text-xl shadow">×</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
